@@ -38,6 +38,17 @@ def test_item_that_a_previous_run_lost_track_of_is_not_filed_again():
     assert len(portal.find_disputes("T-1")) == 1
 
 
+def test_item_the_portal_already_holds_is_reported_with_its_existing_dispute():
+    """The brief does not say what to report in this case. This is our own decision: FILED, with
+    the dispute number the portal already has."""
+    item = make_item()
+    portal = FakePortal()
+    existing = portal.file_dispute(item.item_id, item.amount)
+    outcomes = run_batch([item], ACCOUNTS, portal, NIGHT_1, SCRAPE_STATUS)
+    assert [(o.outcome, o.detail) for o in outcomes] == [("FILED", existing)]
+    assert (item.status, item.dispute_id) == ("FILED", existing)
+
+
 def test_request_that_never_reached_the_portal_is_filed_once_the_next_night():
     """Passes before and after the fix, on purpose. It stops a fix that takes every timeout as
     filed, which would lose items such as F-2012."""

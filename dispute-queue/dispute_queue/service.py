@@ -34,6 +34,14 @@ def run_batch(
         if not _account_enabled(accounts, item.account_id):
             outcomes.append(Outcome(item.item_id, "SKIPPED_ACCOUNT_OFF"))
             continue
+        # The portal may already hold this item: a timeout can hide a filing that was accepted,
+        # and a previous run may have lost track of it. Never file it again.
+        existing = portal.find_disputes(item.item_id)
+        if existing:
+            item.status = "FILED"
+            item.dispute_id = existing[0]
+            outcomes.append(Outcome(item.item_id, "FILED", existing[0]))
+            continue
         try:
             dispute_id = portal.file_dispute(item.item_id, item.amount)
         except PortalTimeout:
