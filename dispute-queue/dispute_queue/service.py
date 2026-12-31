@@ -13,8 +13,11 @@ from dispute_queue.models import Item, Outcome
 from dispute_queue.portal import PortalTimeout
 
 
-def _account_enabled(accounts: dict, account_id: str):
-    return accounts.get(account_id, {}).get("enabled", True)
+def _account_enabled(accounts: dict, account_id: str) -> bool:
+    """On only for the boolean true or the text "true" in any capitalisation. Anything else is
+    off, including an account that is not in the file."""
+    enabled = accounts.get(account_id, {}).get("enabled")
+    return enabled is True or (isinstance(enabled, str) and enabled.lower() == "true")
 
 
 def run_batch(
