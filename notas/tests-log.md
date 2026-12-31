@@ -64,7 +64,7 @@ def test_timeout_before_accept_is_retried_later():
 
 ### 1. Tests for Report A and Report B (2026-12-31)
 
-Commit `9f8d112`. Added two files and left `tests/test_service.py` untouched. `service.py` is not fixed yet, so 16 tests fail in the repository today.
+Commit `9f8d112`. Added two files and left `tests/test_service.py` untouched. At this point `service.py` was not fixed yet, so 16 tests failed in the repository.
 
 **`tests/test_account_switch.py`, for Report A**
 
@@ -98,9 +98,114 @@ We also ran the tests on separate copies of the code. A correct fix passes all 2
 | Take every timeout as filed | 3 |
 | Ask the portal only after a timeout | 1 |
 
-## Not tested yet, and why
+### 2. One more test for Report B, and both fixes (2026-12-31)
 
-- **What the service reports when the portal already holds the item.** The brief only says it must not be filed again. Question 6 in `decisiones.md`.
-- **Stale data.** Its tests come with that change. The exact limit in days needs an answer first (question 1).
-- **Items that have waited too long.** The number of days, the outcome name and the priority are not defined (questions 2, 3 and 4).
-- **Two of the 3 original tests will need a change.** They call `run_batch` without scrape data, and the brief says an account with no scrape record is held. The third one, `test_skips_item_for_disabled_account`, stays as it is, because account off beats stale data. We will record the change here when we make it.
+Commits `50a8098` (the fix for Report A) and `10be794` (the fix for Report B, with this test).
+
+Added `test_item_the_portal_already_holds_is_reported_with_its_existing_dispute` to `tests/test_duplicate_disputes.py`. It checks our own decision about what to report: `FILED`, with the dispute number the portal already has (decision 2 in `decisiones.md`). It is separate from the tests for the rule in the brief. If the answer to question 6 is different, only this test changes.
+
+On the original code it fails: the item is filed again and gets `D-0002` instead of the existing `D-0001`.
+
+The same 25 tests at each step:
+
+| Code | Failed | Passed |
+|---|---|---|
+| Original | 17 | 8 |
+| Report A fixed | 3, all about Report B | 22 |
+| Reports A and B fixed | 0 | 25 |
+
+Commit `50a8098` does not have the new test yet, so running the tests there gives 2 failed and 22 passed.
+
+### 3. Stale data (2026-12-31)
+
+Commit `420d537`. Added `tests/test_stale_data.py` and updated two of the 3 original tests.
+
+**`tests/test_stale_data.py`**
+
+| Test | Rule in the brief | On the original code |
+|---|---|---|
+| `test_item_is_held_when_its_account_has_no_scrape_record` (no scrape data at all, account not in it) | "there is no scrape record for the account" | 2 fail: the item is filed |
+| `test_data_is_out_of_date_after_seven_days` (7 and 8 days) | "older than *about a week*". The exact number is our own decision (decision 3 in `decisiones.md`) | 8 days fails: the item is filed. 7 days passes |
+| `test_account_off_beats_stale_data` | "Account off beats stale data" | Passes |
+| `test_held_item_is_filed_on_the_next_run_if_its_account_has_fresh_data` | Held items "are considered again on the next run" | Fails: the item is filed on the first night |
+| `test_sample_item_of_an_account_with_old_data_is_held` (F-2003, F-2004, F-2012) | "older than *about a week*", on the sample data | 3 fail: the item is filed |
+
+If the answer to question 1 is a different number, only the second and the last test change.
+
+**The original tests**
+
+`test_files_item_for_enabled_account` and `test_timeout_before_accept_is_retried_later` called `run_batch` without scrape data. The brief says that an account with no scrape record is held, so both got `HELD_DATA_STALE`. Now they pass a scrape record from the day before. What they check is the same, and they still pass on the original code.
+
+```python
+# Before
+outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY)
+
+# After
+SCRAPE_STATUS = {"NG-01": date(2026, 12, 3)}
+outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY, SCRAPE_STATUS)
+```
+
+`test_skips_item_for_disabled_account` did not change, because account off beats stale data.
+
+**Results**
+
+The same 34 tests at each step:
+
+| Code | Failed | Passed |
+|---|---|---|
+| Original | 24 | 10 |
+| Reports A and B fixed (`10be794`) | 7, all about stale data | 27 |
+| With the rule for stale data | 0 | 34 |
+
+We also tried wrong versions of the rule on separate copies of the code. Each one fails at least one test:
+
+| Wrong version | Tests that fail |
+|---|---|
+| Also hold data of exactly 7 days | 1 |
+| A limit of 8 or of 10 days | 3 |
+| Skip the rule when no scrape data is given | 1 |
+| File when the account has no scrape record | 2 |
+| Check stale data before account off | 3 |
+| Change the status of a held item | 3 |
+
+With this rule F-2003 is held on both nights, so the replay no longer shows whether the duplicate is fixed. The tests for Report B use fresh data for that reason: without the fix for Report B, 3 of them still fail.
+
+### 4. Items that have waited too long (2026-12-31)
+
+Commit `9920e21`. Added `tests/test_long_wait.py`. No other test changed.
+
+The brief asks for the rule but leaves open the number of days, the name and the rank, so all of these tests check our own decisions (4 to 7 in `decisiones.md`).
+
+| Test | What it checks | On the original code |
+|---|---|---|
+| `test_item_is_too_old_after_thirty_days` (30 and 31 days) | The limit | 31 days fails: the item is filed. 30 days passes |
+| `test_item_that_waited_too_long_is_reported_every_night_and_never_filed` | It stays `IDENTIFIED` and shows up again the next night | Fails: the item is filed |
+| `test_reason_shown_when_the_data_is_stale_too` (account off, account on) | The rank: account off, waited too long, stale data | Account on fails: the item is filed. Account off passes |
+| `test_sample_item_that_waited_too_long_is_held` (F-2002, F-2011) | The limit, on the sample data | 2 fail: the item is filed |
+
+We also tried wrong versions of the rule on separate copies of the code. Each one fails at least one test:
+
+| Wrong version | Tests that fail |
+|---|---|
+| Also hold an item of exactly 30 days | 1 |
+| A limit of 45 days | 2 |
+| A limit of 7 days | 5 |
+| Check stale data before the wait | 1 |
+| Check the wait before account off | 1 |
+| Change the status of a held item | 1 |
+
+### All the tests against each commit
+
+The same 41 tests, on the code as it was at each step:
+
+| Commit | Code | Failed | Passed |
+|---|---|---|---|
+| `eb5af1c` | Original | 29 | 12 |
+| `50a8098` | Report A fixed | 15 | 26 |
+| `10be794` | Report B fixed | 12 | 29 |
+| `420d537` | Rule for stale data | 5 | 36 |
+| `9920e21` | Rule for long waits | 0 | 41 |
+
+## Not tested, and why
+
+- **An item on hold that the portal already has.** The service shows the reason it is held (decision 8 in `decisiones.md`). It is not filed twice, because nothing is filed while it is held.

@@ -240,3 +240,256 @@ _Pending. I write this part myself._
 **My note: what I kept, changed or overrode, and why**
 
 _Pending. I write this part myself._
+
+## 10. Fix Report A and Report B, and treat the notes as drafts (2026-12-31)
+
+**Context**
+
+- 14:10, same conversation as prompt 9. Nothing open in the editor.
+- The AI had asked whether to fix Report A now. It had also listed what was waiting for me: my notes in this log, sending the questions, and the decision on Report B.
+- The last part of the prompt is pasted. It comes from the AI's own answer to prompt 4, where it explained how to fix Report B.
+
+**Prompt**
+
+> Sí, a ver, la nota que vamos a subir la voy a verificar al final, pero voy a andar haciéndome un boceto. Y lo mismo con los prompts de la IA. O sea, la idea es que vayamos teniendo un formato pero eso lo voy a corregir después y voy a moldear para que quede bien. Y que demuestre que sé trabajar con IA. No le voy a poner todos los micro prompts q te mando
+>
+> Se consulta find_disputes justo antes de presentar:
+>
+> ```python
+> existing = portal.find_disputes(item.item_id)
+> if existing:
+>     item.status = "FILED"
+>     item.dispute_id = existing[0]
+>     outcomes.append(Outcome(item.item_id, "FILED", existing[0]))
+>     continue
+> ```
+>
+> El try/except queda igual. Si el portal ya tiene el reclamo, se guarda ese número y no se presenta otro.
+
+**Translation**
+
+> Yes. So, the note we are going to upload I will check at the end, but I will be making myself a draft as we go. The same with the AI prompts. I mean, the idea is that we keep a format going, but I will correct it later and shape it so that it turns out well. And so that it shows that I know how to work with AI. I am not going to put in all the micro prompts I send you.
+>
+> find_disputes is called right before filing: (code above). The try/except stays the same. If the portal already has the dispute, that number is saved and no other one is filed.
+
+**What the AI did**
+
+- Took the "yes" as the go-ahead for Report A, and the pasted text as the decision on Report B. Fixed them one at a time in `service.py`.
+- Report A: an account is on only with the boolean `true` or the text `"true"`. Its 14 tests passed and only the tests for Report B kept failing. In the replay, F-2005, F-2006, F-2007 and F-2008 are skipped on both nights.
+- Report B: first wrote a test for what to report when the portal already has the item, and saw it fail. Then added the pasted code right before filing. All 25 tests pass. In the replay, F-2003 ends with one dispute and F-2012 is still filed.
+- Ran the same 25 tests on the original code: 17 fail. Checked that `portal.py`, `models.py`, `loaders.py` and the data are still identical to the zip.
+- Wrote down the two decisions as our own, because the brief does not say what to report in that case and the question is still open.
+- Prepared a format for the operations note, and changed its own rules so that this log and that note are drafts for me to correct and cut.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 11. Show the changes, draw both flows, and explain the dispute number (2026-12-31)
+
+**Context**
+
+- 14:26, same conversation as prompt 10. `dispute-queue/data/items_fernhill.csv` was open in the editor.
+- Both reports were fixed but not committed yet. The AI's last answer named the option we discarded for Report B, asking the portal only after a timeout. It also said that an item can show as `FILED` with a dispute number from an earlier night.
+
+**Prompt**
+
+> Mostrame las modificaciones realizadas en el codigo
+> Tambien hace un gráfico con la alternativa descartada de preguntar después de un timeout ¿como fluiria un caso?. Y cómo funciona ahora con el fragmento que añadimos también en gráfico. Hacerlo con Mermaid, Obsidian, lo que sea.
+>
+> No, comprendí bien. Lo de que un ítem puede figurar filled con un número de la noche anterior. ¿Qué sería ese número?
+
+**Translation**
+
+> Show me the changes made in the code.
+> Also make a diagram of the option we discarded, asking after a timeout. How would a case flow? And how it works now with the piece we added, also as a diagram. Do it with Mermaid, Obsidian, whatever.
+>
+> I did not quite understand the part about an item showing as FILED with a number from the night before. What would that number be?
+
+**What the AI did**
+
+- Showed the changes in `service.py`, one block per report.
+- Drew two Mermaid diagrams that follow the same two cases, one for the discarded option and one for the code as it is now. Ran each case first, so that the diagrams show what really happens. They are in my own study notes, which are not part of what we submit.
+- Explained that the number is the one the portal gives a dispute when it accepts it, using F-2003 as the example.
+- Changed no code.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 12. Commit both fixes and push (2026-12-31)
+
+**Context**
+
+- 14:43, same conversation as prompt 11. My study notes with the two diagrams were open in the editor.
+- It answers the AI's question: whether to make two commits, one per report, and push them to `part-1`, leaving the notes out until I review them.
+
+**Prompt**
+
+> sí, hacé los dos commits y push
+
+**Translation**
+
+> yes, make the two commits and push
+
+**What the AI did**
+
+- Report A, `50a8098`: only the fix, because its tests were already in `9f8d112`. At that point 22 tests pass and the 2 for Report B still fail, as expected.
+- Report B, `10be794`: the fix and its new test. All 25 tests pass.
+- Tested each version on a separate copy before committing it. After the push, checked that the branch on GitHub has the same code, that its 25 tests pass, and that `portal.py`, `models.py`, `loaders.py` and the data are identical to the zip.
+- Left the changes in the notes out of both commits.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 13. The questions are sent, and a reminder of the earlier proposals (2026-12-31)
+
+**Context**
+
+- 14:47, same conversation as prompt 12. Nothing open in the editor.
+- The AI had offered to draft the email with the open questions. I had already sent it.
+- "The old MD" is the first version of `decisiones.md`. The AI had written its own suggested values there, and removed them after prompt 2, where I asked it not to invent anything.
+
+**Prompt**
+
+> Al correo con las preguntas ya lo mandé, pero le puse que estábamos sobre la hora, que le mando las preguntas, pero si no me contestaba iba a continuar con la información que ya tenemos y las decisiones tomadas por mí y las decisiones propuestas del MDS viejo, que me la puedes recordar. Y bueno, obviamente de cuidar los falsos positivos y preferir los falsos negativos. Con eso me refiero a que mejor no presentar algo, aunque haya que presentarlo si no estamos seguros.
+
+**Translation**
+
+> I already sent the email with the questions, but I wrote that we were short of time, that I was sending the questions, but that if they did not answer I would go on with the information we already have, the decisions I made and the proposed decisions from the old MD, which you can remind me of. And, of course, taking care of false positives and preferring false negatives. By that I mean that it is better not to file something, even if it should be filed, when we are not sure.
+
+**What the AI did**
+
+- Found the earlier proposals in the conversation history, because that version of the file was never committed.
+- Tried them on the sample data, in a throwaway copy. With all of them in place only F-2001 is filed. F-2003, F-2004 and F-2012 are held for old data, and F-2002 and F-2011 for waiting too long.
+- Pointed out what I should look at before taking them as my own decisions. Data of exactly 7 days still files. The brief gives no number of days for waiting, so the 30 is ours, and on the sample data any limit from 13 to 43 days gives the same result. The second half of question 6 never had a proposal.
+- Wrote down that the questions were sent, and corrected a sentence in question 1 about what happens with a limit of 8 days.
+- Changed no code. Asked me to confirm the decisions first.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 14. Which questions, and why only one of the 12 items would be filed (2026-12-31)
+
+**Context**
+
+- 15:51, same conversation as prompt 13. `dispute-queue/data/items_fernhill.csv` was open in the editor.
+- The AI had listed the earlier proposals by question number, without saying that the numbers come from the list of open questions in `decisiones.md`. It had also said that, with all the proposals in place, only F-2001 would be filed.
+
+**Prompt**
+
+> ¿Cuál sería la pregunta 9? O sea, ¿de qué preguntas me estás hablando vos? Y además, explícame qué pasa con los 12 ítems. O sea, ¿por qué solo queda por qué solo quedaría uno como filled?
+
+**Translation**
+
+> What would question 9 be? I mean, which questions are you talking about? And also, explain to me what happens with the 12 items. I mean, why would only one end up as filed?
+
+**What the AI did**
+
+- Listed the 9 open questions in plain Spanish and explained question 9, which came from my doubt about volume in prompt 8. Asked me to check them against the ones I sent.
+- Went through the 12 items, one check at a time, with the reason each one stops.
+- Compared the versions on the sample data. The original code files 10 items and the code as it is now files 6. With the two rules of Part 2 and the earlier proposals, it would file 1.
+- Checked that items held for old data are filed the next night if their account gets fresh data.
+- Changed no code.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 15. Drop question 9, and the email I sent (2026-12-31)
+
+**Context**
+
+- 15:57, same conversation as prompt 14. Nothing open in the editor.
+- The AI had listed the 9 open questions, asked me which ones I had sent, and asked whether to write the earlier proposals down as my decisions and start Part 2 with the rule for stale data.
+- The part in English is pasted. It is the email I sent to The Hawkers Club, without the name of the person.
+
+**Prompt**
+
+> Na la 9 descartala, es muy minuciosa, no deberiamos cubrir eso.
+>
+> Hi [redacted],
+>
+> I'm working on the Dispute Queue case and have a few questions. I know it's last minute, so if you can't reply in time, don't worry: I'll go ahead with what I have, lean towards not filing, and explain it in the note.
+>
+> How many days exactly is "about a week" for out-of-date data? NG-02 was at 8 days on 3 December, so the number changes what gets filed.
+> For items that have waited too long: how many days is the limit, what should that outcome be called, and which reason should be reported if the account is also off or its data is out of date?
+> The fix won't undo what was already filed by mistake: F-2005 to F-2008 and the second dispute for F-2003. Would I have to do something about those, or is it enough to mention them in the note?
+> Thanks!
+>
+> eso mande
+
+**Translation**
+
+> Nah, drop number 9, it goes into too much detail, we should not cover that. (The email.) That is what I sent.
+
+**What the AI did**
+
+- Took question 9 out of the open questions.
+- Compared the email with the list. Questions 1, 2, 3, 4 and 8 were asked. Questions 5, 6 and 7 were not, so those stay as our own decisions.
+- Added the questions to the draft of the operations note.
+- I had not said whether to start Part 2. The AI took the email, where I say that I will go ahead with what I have, as a yes to the other proposals. It told me so before starting, and left the work uncommitted for me to review.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 16. The proposals are my decisions too (2026-12-31)
+
+**Context**
+
+- 16:00, sent while the AI was working on prompt 15.
+- It answers the question that was still open: whether to write the earlier proposals down as my decisions and start with the rule for stale data.
+
+**Prompt**
+
+> Sí, anota con las propuestas, esas son decisiones mías también. Ahora ya entendí por qué queda un ítem de los 12.
+
+**Translation**
+
+> Yes, write it down with the proposals, those are my decisions too. Now I understand why one of the 12 items is left.
+
+**What the AI did**
+
+- Wrote the proposals down as decisions 3 to 10, each one linked to its question.
+- Rule for stale data: wrote the tests first. 7 of the 9 new tests failed, because the item was filed. Then added the rule to `service.py`. All 34 tests pass, and 24 of them fail on the original code.
+- Updated two of the 3 original tests. They called the service without scrape data, and the brief says to hold an item in that case.
+- In the replay, F-2003, F-2004 and F-2012 are now held on both nights. That hides the duplicate of F-2003, so the replay no longer shows whether it is fixed. Checked that the tests for Report B still fail without that fix.
+- Changed one of its own new tests. It would have failed with a longer limit, although it was not about that number.
+- Tried wrong versions of the rule on separate copies of the code. Each one fails at least one test.
+- Did not write the rule for long waits yet, and did not commit.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
+
+## 17. Write the rule for long waits, and push everything (2026-12-31)
+
+**Context**
+
+- 16:06, same conversation as prompt 16. Nothing open in the editor.
+- The rule for stale data was written but not committed. The AI had asked whether to commit it, push it without the notes, and go on with the rule for long waits.
+
+**Prompt**
+
+> Conseguir con las reglas de espera te referís a dejarlas en el código. Sí, seguí con eso y luego hacer push de las reglas y los tests y de todo lo que venimos trabajando.
+
+**Translation**
+
+> By going on with the rules for waiting you mean putting them in the code. Yes, go on with that, and then push the rules, the tests and everything we have been working on.
+
+**What the AI did**
+
+- Committed the rule for stale data on its own, `420d537`.
+- Rule for long waits, `9920e21`: wrote the tests first. 5 of the 7 new tests failed, because the item was filed or showed another reason. Then added the rule between account off and stale data. All 41 tests pass, and 29 of them fail on the original code.
+- In the replay only F-2001 is filed. It is the same result I had seen before I accepted the decisions.
+- Tried wrong versions of the rule on separate copies of the code. Each one fails at least one test.
+- Ran the 41 tests against each commit, to show which change makes which tests pass.
+- Completed the draft of the operations note with both rules.
+- Took "everything we have been working on" as the code, the tests and these notes. Left out my study notes, the setup of the AI tool, the brief and the zip.
+
+**My note: what I kept, changed or overrode, and why**
+
+_Pending. I write this part myself._
