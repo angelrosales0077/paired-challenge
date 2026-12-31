@@ -8,6 +8,7 @@ from dispute_queue.portal import FakePortal
 from dispute_queue.service import run_batch
 
 TODAY = date(2026, 12, 4)
+SCRAPE_STATUS = {"NG-01": date(2026, 12, 3)}
 
 
 def make_item(item_id="T-1", account_id="NG-01", amount="100.00"):
@@ -17,7 +18,7 @@ def make_item(item_id="T-1", account_id="NG-01", amount="100.00"):
 def test_files_item_for_enabled_account():
     item = make_item()
     portal = FakePortal()
-    outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY)
+    outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY, SCRAPE_STATUS)
     assert [o.outcome for o in outcomes] == ["FILED"]
     assert item.status == "FILED" and len(portal.disputes) == 1
 
@@ -33,6 +34,6 @@ def test_skips_item_for_disabled_account():
 def test_timeout_before_accept_is_retried_later():
     item = make_item()
     portal = FakePortal(timeout_before={"T-1"})
-    outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY)
+    outcomes = run_batch([item], {"NG-01": {"enabled": True}}, portal, TODAY, SCRAPE_STATUS)
     assert [o.outcome for o in outcomes] == ["RETRY_LATER"]
     assert item.status == "IDENTIFIED"

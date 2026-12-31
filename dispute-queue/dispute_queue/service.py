@@ -12,6 +12,9 @@ from datetime import date
 from dispute_queue.models import Item, Outcome
 from dispute_queue.portal import PortalTimeout
 
+# "About a week" in the brief. The exact number is our own decision: data of 7 days still files.
+MAX_SCRAPE_AGE_DAYS = 7
+
 
 def _account_enabled(accounts: dict, account_id: str) -> bool:
     """On only for the boolean true or the text "true" in any capitalisation. Anything else is
@@ -20,12 +23,18 @@ def _account_enabled(accounts: dict, account_id: str) -> bool:
     return enabled is True or (isinstance(enabled, str) and enabled.lower() == "true")
 
 
+def _data_is_stale(scrape_status: dict[str, date] | None, account_id: str, today: date) -> bool:
+    """The account's last scrape is too old, or there is no scrape record for the account."""
+    last_scrape = (scrape_status or {}).get(account_id)
+    return last_scrape is None or (today - last_scrape).days > MAX_SCRAPE_AGE_DAYS
+
+
 def run_batch(
     items: list[Item],
     accounts: dict,
     portal,
     today: date,
-    scrape_status: dict[str, date] | None = None,  # not used yet
+    scrape_status: dict[str, date] | None = None,
 ) -> list[Outcome]:
     outcomes: list[Outcome] = []
     for item in items:
@@ -33,6 +42,9 @@ def run_batch(
             continue
         if not _account_enabled(accounts, item.account_id):
             outcomes.append(Outcome(item.item_id, "SKIPPED_ACCOUNT_OFF"))
+            continue
+        if _data_is_stale(scrape_status, item.account_id, today):
+            outcomes.append(Outcome(item.item_id, "HELD_DATA_STALE"))
             continue
         # The portal may already hold this item: a timeout can hide a filing that was accepted,
         # and a previous run may have lost track of it. Never file it again.
