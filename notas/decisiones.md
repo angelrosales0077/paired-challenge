@@ -1,25 +1,10 @@
-# Status, questions and decisions
+# Questions and decisions
 
-Updated, with the date, whenever something changes. `CLAUDE.md` loads this file at the start of every AI session.
+What the brief leaves open, what we asked The Hawkers Club and what we decided.
 
-## Status on 2026-12-31
+## Questions
 
-| Part | Status |
-|---|---|
-| Reading the brief and setting up | Done |
-| Commit of the original code, before any change | Done: `eb5af1c`, on branch `part-1` |
-| Questions to The Hawkers Club | Sent by email on 2026-12-31, no answer yet |
-| Part 1, Report A (account switch) | Fixed in `50a8098`, all its tests pass |
-| Part 1, Report B (duplicates) | Fixed in `10be794`, all its tests pass |
-| Part 2, stale data | Done in `420d537`, all its tests pass |
-| Part 2, items that have waited too long | Done in `9920e21`, all its tests pass |
-| Operations note | Draft, `operations-note.md` |
-| AI log | In progress, `ai-log.md` |
-| Test log | In progress, `tests-log.md` |
-
-## Open questions
-
-Questions 1, 2, 3, 4 and 8 went out by email on 2026-12-31. Questions 5, 6 and 7 were not asked. The brief says that, without an answer, we make the call that fails toward not filing and say so in the operations note. The last column is the decision we are working with. An answer would replace it.
+Questions 1, 2, 3, 4 and 8 went out by email on 2026-12-31. Questions 5, 6 and 7 were not asked. The brief says that, without an answer, we make the call that fails toward not filing and say so in the operations note. The last column is the decision we made.
 
 ### Left open by the brief
 
@@ -41,9 +26,9 @@ Questions 1, 2, 3, 4 and 8 went out by email on 2026-12-31. Questions 5, 6 and 7
 
 ## Answers received
 
-None yet. The email said that, without an answer in time, we would go on with the information we have and our own decisions.
+None by the time we finished. The email said that, without an answer in time, we would go on with the information we had and our own decisions.
 
-## Decisions made
+## Decisions
 
 Decisions 3 to 10 started as proposals from the AI. They were accepted on 2026-12-31, after seeing what they do to the 12 sample items.
 
@@ -51,13 +36,13 @@ Decisions 3 to 10 started as proposals from the AI. They were accepted on 2026-1
 |---|---|---|---|---|
 | 1 | 2026-12-31 | Ask the portal before every filing, and not only after a timeout. | With this portal, it is the only option we found that also covers an item a previous run lost track of. It adds one lookup per item to be filed. | Our own call, after comparing the options |
 | 2 | 2026-12-31 | If the portal already holds the item, mark it as `FILED` with the dispute number the portal has, and do not file it. | The dispute exists, and no other outcome name in the brief describes this case. | Our own call. Question 6 was not asked |
-| 3 | 2026-12-31 | Hold an item when the last scrape of its account is more than 7 days old. Data of exactly 7 days still files. | The brief says "older than about a week", and 7 days is a week. With a longer limit, the service would try to file F-2003 and F-2012 with data that was 8 days old. | Our own call. Question 1 was asked, no answer yet |
-| 4 | 2026-12-31 | Hold an item when more than 30 days have passed since it was identified. | The brief gives no number, so this one is ours. The sample items had waited either up to 14 days, or 44 and more. Any limit from 13 to 43 days gives the same result there. | Our own call. Question 2 was asked, no answer yet |
-| 5 | 2026-12-31 | Call that outcome `HELD_TOO_OLD`. | It has the same form as `HELD_DATA_STALE`. | Our own call. Question 3 was asked, no answer yet |
-| 6 | 2026-12-31 | Rank the reasons in this order: account off, waited too long, stale data. | None of the three files the item, so this only decides the reason shown. Stale data can be refreshed. A long wait does not go away by itself, so it is the one to show. | Our own call. Question 4 was asked, no answer yet |
+| 3 | 2026-12-31 | Hold an item when the last scrape of its account is more than 7 days old. Data of exactly 7 days still files. | The brief says "older than about a week", and 7 days is a week. With a longer limit, the service would try to file F-2003 and F-2012 with data that was 8 days old. | Our own call. Question 1 was asked, with no answer |
+| 4 | 2026-12-31 | Hold an item when more than 30 days have passed since it was identified. | The brief gives no number, so this one is ours. The sample items had waited either up to 14 days, or 44 and more. Any limit from 13 to 43 days gives the same result there. | Our own call. Question 2 was asked, with no answer |
+| 5 | 2026-12-31 | Call that outcome `HELD_TOO_OLD`. | It has the same form as `HELD_DATA_STALE`. | Our own call. Question 3 was asked, with no answer |
+| 6 | 2026-12-31 | Rank the reasons in this order: account off, waited too long, stale data. | None of the three files the item, so this only decides the reason shown. Stale data can be refreshed. A long wait does not go away by itself, so it is the one to show. | Our own call. Question 4 was asked, with no answer |
 | 7 | 2026-12-31 | Report items that have waited too long every night, and say so in the operations note. | The brief says that held items are considered again on the next run. These never get younger, so somebody has to review them. | Our own call. Question 5 was not asked |
 | 8 | 2026-12-31 | An item that is held or skipped shows that reason, even if the portal already has it. | It is not filed twice: nothing is filed while it is held, and the portal is asked right before every filing. | Our own call. Question 6 was not asked |
 | 9 | 2026-12-31 | NG-09 counts as off. The operations note says that it is not in the accounts file. | The brief says that anything other than `true` is off. | Our own call. Question 7 was not asked |
-| 10 | 2026-12-31 | The service withdraws nothing from the portal. The operations note lists what was filed by mistake. | The brief does not ask for it, and the portal we were given has no way to withdraw a dispute. | Our own call. Question 8 was asked, no answer yet |
+| 10 | 2026-12-31 | The service withdraws nothing from the portal. The operations note lists what was filed by mistake. | The brief does not ask for it, and the portal we were given has no way to withdraw a dispute. | Our own call. Question 8 was asked, with no answer |
 
 Order of the checks for each item: account off, waited too long, stale data, already in the portal, file.

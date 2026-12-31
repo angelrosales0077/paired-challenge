@@ -102,7 +102,7 @@ We also ran the tests on separate copies of the code. A correct fix passes all 2
 
 Commits `50a8098` (the fix for Report A) and `10be794` (the fix for Report B, with this test).
 
-Added `test_item_the_portal_already_holds_is_reported_with_its_existing_dispute` to `tests/test_duplicate_disputes.py`. It checks our own decision about what to report: `FILED`, with the dispute number the portal already has (decision 2 in `decisiones.md`). It is separate from the tests for the rule in the brief. If the answer to question 6 is different, only this test changes.
+Added `test_item_the_portal_already_holds_is_reported_with_its_existing_dispute` to `tests/test_duplicate_disputes.py`. It checks our own decision about what to report: `FILED`, with the dispute number the portal already has (decision 2 in `decisiones.md`). It is separate from the tests for the rule in the brief. With a different decision, only this test would change.
 
 On the original code it fails: the item is filed again and gets `D-0002` instead of the existing `D-0001`.
 
@@ -130,7 +130,7 @@ Commit `420d537`. Added `tests/test_stale_data.py` and updated two of the 3 orig
 | `test_held_item_is_filed_on_the_next_run_if_its_account_has_fresh_data` | Held items "are considered again on the next run" | Fails: the item is filed on the first night |
 | `test_sample_item_of_an_account_with_old_data_is_held` (F-2003, F-2004, F-2012) | "older than *about a week*", on the sample data | 3 fail: the item is filed |
 
-If the answer to question 1 is a different number, only the second and the last test change.
+With a different number of days, only the second and the last test would change.
 
 **The original tests**
 
