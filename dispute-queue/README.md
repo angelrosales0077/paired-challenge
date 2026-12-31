@@ -11,13 +11,13 @@ dispute_queue/loaders.py   file readers
 dispute_queue/models.py    Item, Outcome (do not change)
 data/                      sample inputs
 scripts/replay.py          replays two nights on the sample data
-tests/                     the tests that exist today
+tests/                     the tests
 ```
 
 Run it:
 
 ```
-python -m pytest            # 3 tests pass today
+python -m pytest            # 41 tests pass
 python scripts/replay.py    # two nights on the sample data
 ```
 
