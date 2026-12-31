@@ -1,0 +1,17 @@
+{
+  "NG-01": {
+    "enabled": true
+  },
+  "NG-02": {
+    "enabled": "true"
+  },
+  "NG-03": {
+    "enabled": true
+  },
+  "NG-07": {
+    "enabled": "false"
+  },
+  "NG-08": {
+    "enabled": null
+  }
+}

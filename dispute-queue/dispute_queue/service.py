@@ -1,0 +1,42 @@
+"""The nightly filing service.
+
+run_batch looks at every item still IDENTIFIED and decides, per item, what to do.
+The Item objects ARE the state store in this exercise: a second call to run_batch with the
+same list is "the next night".
+"""
+
+from __future__ import annotations
+
+from datetime import date
+
+from dispute_queue.models import Item, Outcome
+from dispute_queue.portal import PortalTimeout
+
+
+def _account_enabled(accounts: dict, account_id: str):
+    return accounts.get(account_id, {}).get("enabled", True)
+
+
+def run_batch(
+    items: list[Item],
+    accounts: dict,
+    portal,
+    today: date,
+    scrape_status: dict[str, date] | None = None,  # not used yet
+) -> list[Outcome]:
+    outcomes: list[Outcome] = []
+    for item in items:
+        if item.status != "IDENTIFIED":
+            continue
+        if not _account_enabled(accounts, item.account_id):
+            outcomes.append(Outcome(item.item_id, "SKIPPED_ACCOUNT_OFF"))
+            continue
+        try:
+            dispute_id = portal.file_dispute(item.item_id, item.amount)
+        except PortalTimeout:
+            outcomes.append(Outcome(item.item_id, "RETRY_LATER", "portal timeout"))
+            continue
+        item.status = "FILED"
+        item.dispute_id = dispute_id
+        outcomes.append(Outcome(item.item_id, "FILED", dispute_id))
+    return outcomes
