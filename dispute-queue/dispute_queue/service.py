@@ -14,6 +14,8 @@ from dispute_queue.portal import PortalTimeout
 
 # "About a week" in the brief. The exact number is our own decision: data of 7 days still files.
 MAX_SCRAPE_AGE_DAYS = 7
+# The brief gives no number of days for waiting and no outcome name. Both are our own decision.
+MAX_WAIT_DAYS = 30
 
 
 def _account_enabled(accounts: dict, account_id: str) -> bool:
@@ -42,6 +44,10 @@ def run_batch(
             continue
         if not _account_enabled(accounts, item.account_id):
             outcomes.append(Outcome(item.item_id, "SKIPPED_ACCOUNT_OFF"))
+            continue
+        # Before stale data: data can be refreshed, but a long wait does not go away by itself.
+        if (today - item.identified_on).days > MAX_WAIT_DAYS:
+            outcomes.append(Outcome(item.item_id, "HELD_TOO_OLD"))
             continue
         if _data_is_stale(scrape_status, item.account_id, today):
             outcomes.append(Outcome(item.item_id, "HELD_DATA_STALE"))
