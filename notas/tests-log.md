@@ -1,10 +1,10 @@
 # Test log
 
-What the tests looked like when we received the repository, and every change we made since.
+What the tests looked like when I received the repository, and every change since.
 
 ## As received
 
-One file, `tests/test_service.py`, with 3 tests. All 3 pass on the original code. Commit `eb5af1c` holds the repository exactly as we received it.
+One file, `tests/test_service.py`, with 3 tests. All 3 pass on the original code. Commit `eb5af1c` holds the repository exactly as I received it.
 
 | Test | What it checks |
 |---|---|
@@ -85,7 +85,7 @@ Commit `9f8d112`. Added two files and left `tests/test_service.py` untouched. At
 
 **Result on the original code: 16 failed, 8 passed.** The 8 are the 3 original tests and 5 new ones. Those 5 are not evidence that a fix works. They are there to catch a fix that goes too far, such as one that switches off NG-02 or one that loses F-2012.
 
-We also ran the tests on separate copies of the code. A correct fix passes all 24. Each of these wrong fixes fails at least one:
+The tests were also run on separate copies of the code. A correct fix passes all 24. Each of these wrong fixes fails at least one:
 
 | Wrong fix | Tests that fail |
 |---|---|
@@ -102,7 +102,7 @@ We also ran the tests on separate copies of the code. A correct fix passes all 2
 
 Commits `50a8098` (the fix for Report A) and `10be794` (the fix for Report B, with this test).
 
-Added `test_item_the_portal_already_holds_is_reported_with_its_existing_dispute` to `tests/test_duplicate_disputes.py`. It checks our own decision about what to report: `FILED`, with the dispute number the portal already has (decision 2 in `decisiones.md`). It is separate from the tests for the rule in the brief. With a different decision, only this test would change.
+Added `test_item_the_portal_already_holds_is_reported_with_its_existing_dispute` to `tests/test_duplicate_disputes.py`. It checks my own decision about what to report: `FILED`, with the dispute number the portal already has (decision 2 in `decisiones.md`). It is separate from the tests for the rule in the brief. With a different decision, only this test would change.
 
 On the original code it fails: the item is filed again and gets `D-0002` instead of the existing `D-0001`.
 
@@ -125,7 +125,7 @@ Commit `420d537`. Added `tests/test_stale_data.py` and updated two of the 3 orig
 | Test | Rule in the brief | On the original code |
 |---|---|---|
 | `test_item_is_held_when_its_account_has_no_scrape_record` (no scrape data at all, account not in it) | "there is no scrape record for the account" | 2 fail: the item is filed |
-| `test_data_is_out_of_date_after_seven_days` (7 and 8 days) | "older than *about a week*". The exact number is our own decision (decision 3 in `decisiones.md`) | 8 days fails: the item is filed. 7 days passes |
+| `test_data_is_out_of_date_after_seven_days` (7 and 8 days) | "older than *about a week*". The exact number is my own decision (decision 3 in `decisiones.md`) | 8 days fails: the item is filed. 7 days passes |
 | `test_account_off_beats_stale_data` | "Account off beats stale data" | Passes |
 | `test_held_item_is_filed_on_the_next_run_if_its_account_has_fresh_data` | Held items "are considered again on the next run" | Fails: the item is filed on the first night |
 | `test_sample_item_of_an_account_with_old_data_is_held` (F-2003, F-2004, F-2012) | "older than *about a week*", on the sample data | 3 fail: the item is filed |
@@ -157,7 +157,7 @@ The same 34 tests at each step:
 | Reports A and B fixed (`10be794`) | 7, all about stale data | 27 |
 | With the rule for stale data | 0 | 34 |
 
-We also tried wrong versions of the rule on separate copies of the code. Each one fails at least one test:
+Wrong versions of the rule were also tried on separate copies of the code. Each one fails at least one test:
 
 | Wrong version | Tests that fail |
 |---|---|
@@ -174,7 +174,7 @@ With this rule F-2003 is held on both nights, so the replay no longer shows whet
 
 Commit `9920e21`. Added `tests/test_long_wait.py`. No other test changed.
 
-The brief asks for the rule but leaves open the number of days, the name and the rank, so all of these tests check our own decisions (4 to 7 in `decisiones.md`).
+The brief asks for the rule but leaves open the number of days, the name and the rank, so all of these tests check my own decisions (4 to 7 in `decisiones.md`).
 
 | Test | What it checks | On the original code |
 |---|---|---|
@@ -183,7 +183,7 @@ The brief asks for the rule but leaves open the number of days, the name and the
 | `test_reason_shown_when_the_data_is_stale_too` (account off, account on) | The rank: account off, waited too long, stale data | Account on fails: the item is filed. Account off passes |
 | `test_sample_item_that_waited_too_long_is_held` (F-2002, F-2011) | The limit, on the sample data | 2 fail: the item is filed |
 
-We also tried wrong versions of the rule on separate copies of the code. Each one fails at least one test:
+Wrong versions of the rule were also tried on separate copies of the code. Each one fails at least one test:
 
 | Wrong version | Tests that fail |
 |---|---|

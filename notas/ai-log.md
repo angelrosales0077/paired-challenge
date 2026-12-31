@@ -2,51 +2,51 @@
 
 I used Claude Code (model Claude Opus 5.6) in VS Code on 31 December 2026. The AI wrote the code changes, the tests and the text of these notes. I gave it the rules, chose between the options, corrected the notes and made the decisions that the brief leaves open.
 
-This is a selection of my prompts, in order, with the reason for each one. I write to the AI in Spanish, and it translated them into English. I left out short prompts about the process, such as installing Python, commits, uploads or the format of this log, and some follow-up questions. A cut inside a prompt is marked with [...].
+This is a selection of my prompts, in order, with the reason for each one. I write to the AI in Spanish. The AI translated the prompts into English and tidied up the wording, without changing what they ask for. I left out short prompts about the process, such as installing Python, commits, uploads or the format of this log, and some follow-up questions. A cut inside a prompt is marked with [...].
 
 ## 1. Understand the brief and set up the project
 
-> This is a repository where we are going to do a challenge. So we have to make every effort for it to turn out well. You also have to understand every change, the brief, all the code and every decision. So I want you to set up the skills and the environment so that you remember this at all times. The brief is in the HTML file at the root. I want you to explain it to me in full detail.
+> This repository is for a technical challenge, and it needs maximum effort. You have to understand the brief, all the code, every change and every decision. Set up the skills and the environment so that you keep this in mind at all times. The brief is in the HTML file at the root. Explain it to me in full detail.
 
-**Why:** I wanted the AI to know the real rules before it touched anything, so I gave it the whole brief and asked it to keep it in mind the whole time. I also wanted to understand every detail myself. It reproduced both reports on the untouched code, and found one more item that nobody had reported: F-2008.
+**Why:** I gave the AI the whole brief before it touched any code, so that it worked with the real rules, and I asked it to keep them in mind the whole time. I also asked for a full explanation, because I have to understand every detail myself. It reproduced both reports on the untouched code and found one more item that nobody had reported: F-2008.
 
 ## 2. What each file does
 
-> I want you to explain what each file in dispute-queue contains
+> Explain to me what each file in dispute-queue contains.
 
-**Why:** I wanted to know what each file does before changing any of them.
+**Why:** I wanted to know what each file does before anything changed. The AI read them all, ran the tests and the replay on the untouched code, and showed me where both problems were.
 
-## 3. RETRY_LATER and the tests we were given
+## 3. RETRY_LATER and the existing tests
 
-> Explain the retry later thing to me: where it is, how it works, and how it gets fixed. And explain the tests that are there now.
+> Explain `RETRY_LATER` to me: where it is, how it works and how to fix it. Explain the existing tests too.
 
-**Why:** The duplicate dispute starts there. I wanted to understand the cause, and what the tests covered, before choosing a fix.
+**Why:** The duplicate dispute starts there. I asked about the cause, and about what the tests covered, before choosing a fix. The AI compared two fixes on a separate copy of the code and recommended one, which I questioned in prompt 7.
 
 ## 4. Do not invent anything
 
-> Well, as you can already see in the brief, you must not invent anything. If something is not clear, it is better not to file the claim than to file it. In other words, false negatives are better than false positives. You must also help me with the tests. You must keep a record of how they were at the beginning and what changes we made.
+> As the brief says, you must not invent anything. If something is not clear, it is better not to file the claim than to file it. In other words, false negatives are better than false positives. You must also help me with the tests, and keep a record of how they were at the start and what changed.
 
-**Why:** The AI had filled in details that the brief leaves open: limits in days, an outcome name and an order for the reasons. The brief says those are not ours to invent, so I had them removed. I also asked for a record of the tests, to show how they were at the start and what we changed.
+**Why:** The AI had filled in details that the brief leaves open: limits in days, an outcome name and an order for the reasons. The brief says that those are not mine to invent, so I had them removed. I also repeated the main rule: when in doubt, do not file. The record of the tests shows which ones fail on the original code.
 
 ## 5. Save every prompt
 
-> Also, the notes we are going to upload are those notes you talk about, the ones you say are your notes. Also, remember that we have to write down every prompt I give you, so make a skill to save that. And it should save the context of the prompt too.
+> The notes to be uploaded are the ones you have been calling your notes. Also, remember that every prompt I give you has to be written down, so make a skill that saves them, with the context of each one.
 
-**Why:** The brief asks for the prompts I used, in order. I asked for a tool that saves each one with its context.
+**Why:** The brief asks for the prompts I used, in order. A tool that saves each one with its context means that none is lost.
 
-## 6. Explain the brief again
+## 6. Know the brief well
 
-> I want you to explain the brief to me so that it sticks in my mind
+> Explain the brief to me so that I remember it well.
 
-**Why:** I wanted the brief to stick in my mind, because I have to explain this work myself.
+**Why:** Nothing was fixed yet, and I had not sent my questions yet. I wanted to know the brief well first, because I have to explain and defend this work myself.
 
 ## 7. Is it too heavy to ask the portal about every item?
 
 > Yes, make the two local commits and push.
 >
-> Asking, for every item, whether it is already in the portal each time a timeout happens. Wouldn't that be a heavy measure when we have a huge number of items loaded? Or do you think it is the most efficient answer? This is only a diagnostic question. I want you to give me your analysis. I don't want you to add code yet.
+> About asking the portal, for every item, whether it already has it each time there is a timeout: wouldn't that be heavy with a very large number of items? Or do you think it is the most efficient option? This is only a diagnostic question. Give me your analysis, and do not add any code yet.
 
-**Why:** The AI recommended asking the portal before every filing. I doubted it, because it could be too heavy with a lot of items, so I asked for an analysis before any code. Asking only after a timeout needs fewer lookups, but it can still file twice an item that an earlier run lost track of. That is why I kept the first option.
+**Why:** The AI had recommended asking the portal before every filing. Before accepting it, I asked for an analysis with no code, because it could be too heavy with a lot of items. The AI counted the calls: asking only after a timeout needs fewer lookups, but it can still file twice an item that an earlier run lost track of. The brief says that must never happen, so I kept the first option.
 
 ## 8. Fix both reports
 
@@ -65,32 +65,33 @@ This is a selection of my prompts, in order, with the reason for each one. I wri
 >
 > The try/except stays the same. If the portal already has the dispute, that number is saved and no other one is filed.
 
-**Why:** I approved the fix for Report A and chose the one for Report B: ask the portal right before filing and, if it already has the item, keep that number and do not file another one. The code I pasted comes from the AI's earlier explanation. The part I cut is about the format of the operations note and of this log.
+**Why:** I approved the fix for Report A and chose the one for Report B: ask the portal right before filing and, if it already has the item, keep that number and do not file another one. I pasted the exact code, from the AI's earlier explanation, so there was no doubt about which option I meant. The part I cut is about the format of the operations note and of this log.
 
-## 9. Show me the changes, and draw both options
+## 9. Review the changes, and compare both options
 
 > Show me the changes made in the code.
-> Also make a diagram of the option we discarded, asking after a timeout. How would a case flow? And how it works now with the piece we added, also as a diagram. Do it with Mermaid, Obsidian, whatever.
 >
-> I did not quite understand the part about an item showing as FILED with a number from the night before. What would that number be?
+> Also make a diagram of the discarded option, asking after a timeout: how would a case flow? And another one of how it works now, with the added piece. Use Mermaid, Obsidian or any other tool.
+>
+> I did not fully understand how an item can show as `FILED` with a number from the night before. What would that number be?
 
-**Why:** I wanted to see what had changed in the code, and to compare the option we discarded with the one we kept. I also had not understood how an item can show as filed with a number from an earlier night.
+**Why:** I asked to see the code before approving the commits. I also compared the option I discarded with the one I kept, to see how the same case goes through each one. And I asked about the one thing I had not understood: how an item can show as filed with a number from an earlier night.
 
 ## 10. The questions are sent
 
-> I already sent the email with the questions, but I wrote that we were short of time, that I was sending the questions, but that if they did not answer I would go on with the information we already have, the decisions I made and the proposed decisions from the old MD, which you can remind me of. And, of course, taking care of false positives and preferring false negatives. By that I mean that it is better not to file something, even if it should be filed, when we are not sure.
+> I have already sent the email with the questions. In it I said that time was short and that, if there was no answer, I would go on with the information available, the decisions I made and the ones proposed in the old decisions file. You can remind me of those. And of course, false positives have to be avoided and false negatives preferred: if there is any doubt, it is better not to file something, even if it should be filed.
 
-**Why:** I had already asked The Hawkers Club about the open details. If there was no answer in time, I needed decisions of our own that lean toward not filing, as the brief says. So I asked the AI to remind me of the proposals I had made it remove earlier.
+**Why:** The open details belong to the people who run the service, so I had asked them first. Without an answer in time, the brief says to make the call that fails toward not filing. So I asked the AI for the proposals I had made it remove earlier, and repeated that rule before deciding anything.
 
 ## 11. Why would only one of the 12 items be filed?
 
-> What would question 9 be? I mean, which questions are you talking about? And also, explain to me what happens with the 12 items. I mean, why would only one end up as filed?
+> What is question 9? Which questions are you talking about? Also, explain to me what happens with the 12 items. Why would only one end up as `FILED`?
 
-**Why:** The AI talked about a question 9 without saying which list it came from. And with its proposals only one of the 12 sample items would be filed. I wanted to understand why before accepting them.
+**Why:** With the AI's proposals, only one of the 12 sample items would be filed. Before accepting them, I wanted to know why each of the others was not. The AI had also mentioned a question 9 without saying which list it came from.
 
 ## 12. Drop one question, and the email I sent
 
-> Nah, drop number 9, it goes into too much detail, we should not cover that.
+> Drop question 9. It goes into too much detail, and it should not be covered.
 >
 > Hi [redacted],
 >
@@ -103,34 +104,34 @@ This is a selection of my prompts, in order, with the reason for each one. I wri
 >
 > That is what I sent.
 
-**Why:** The AI had a question about how many items are filed per night and the limits of the real portal. I dropped it because it was too detailed and not something we should cover. The text in the middle is the email I had sent, without the name of the person.
+**Why:** The AI had added a question about how many items are filed per night and the limits of the real portal. I dropped it because it was too detailed for this case. The text in the middle is the email as I sent it, without the name of the person. It uses an example from the data, NG-02 at 8 days, to show why the number matters.
 
 ## 13. The proposals are my decisions
 
-> Yes, write it down with the proposals, those are my decisions too. Now I understand why one of the 12 items is left.
+> Yes, write them down with the proposals. Those are my decisions too. Now I understand why only one of the 12 items is left.
 
-**Why:** Once I understood why only one item was left, I took the proposals as my own decisions: 7 days for the data, 30 days of waiting, the name `HELD_TOO_OLD` and the order of the reasons.
+**Why:** I took the proposals as my own decisions only after I understood what they do to the 12 items: 7 days for the data, 30 days of waiting, the name `HELD_TOO_OLD` and the order of the reasons. They are written down with the reason for each one, because the brief asks what I decided and why.
 
 ## 14. Write the rule for long waits
 
-> By going on with the rules for waiting you mean putting them in the code. Yes, go on with that, and then push the rules, the tests and everything we have been working on.
+> By going on with the rules for waiting, you mean putting them in the code. Yes, go on with that. Then push the rules, the tests and everything done so far.
 
-**Why:** The decisions were made and the rule for old data was done. This was the last rule left to write, so I asked for it in the code, and then for everything to be pushed.
+**Why:** I made sure of what the AI meant before saying yes. The decisions were already made, so the rule follows them. The AI wrote its tests first, and 5 of the 7 failed before the rule was added.
 
 ## 15. Review everything
 
-> Let's go over the code, the tests and the operations note, to know what state they are in.
+> Review the code, the tests and the operations note, so that I know what state they are in.
 
-**Why:** Before sending the work, I wanted to know what state the code, the tests and the operations note were in.
+**Why:** I wanted a full check before sending anything. The AI ran the tests again: all 41 pass on the final code, and 29 of them fail on the original. It also checked every figure in the operations note against the sample data.
 
 ## 16. Correct the operations note
 
-> I confirm both limits. I confirm that account 9 does not exist in the JSON, and it is good that we detected it. And I don't know what you mean by having them check the real portal. And make it clear that the questions were sent. But decisions were made because of the little time left.
+> I confirm both limits. I also confirm that account 9 is not in the JSON file, and it is good that it was detected. I don't know what you mean by having them check the real portal. Also, make it clear that the questions were sent, but that decisions were made because of the little time left.
 
-**Why:** I read the operations note and answered what it left to confirm: both limits stay, and NG-09 is not in the accounts file. I did not understand the line about the real portal, so it was written again in plainer words. I also wanted the note to say that we sent the questions, and that we decided without the answers because there was little time left.
+**Why:** I read the operations note and answered what it left to confirm: both limits stay, and NG-09 is not in the accounts file. I did not understand the line about the real portal, so I said so and it was written again in plainer words. I also wanted the note to be open about the questions: I sent them, and I decided without the answers because there was little time left.
 
 ## 17. What is the retailer's portal in a technical case?
 
-> I don't understand what you mean by testing it in the retailer's portal. What would the retailer's portal be if this is a technical challenge?
+> I don't understand what you mean by testing it in the retailer's portal. What would that portal be, if this is a technical challenge?
 
-**Why:** The operations note asks to look for F-2008 in the retailer's portal, and I did not see what that portal could be in a technical case. It belongs to the story in the brief: the code only has a stand-in for it. The line is in the note because the brief asks what we would check before going live.
+**Why:** I have to be able to defend every sentence in the note, and I could not explain this one. The portal belongs to the story in the brief: the code only has a stand-in for it. The line is in the note because the brief asks what I would check before going live.

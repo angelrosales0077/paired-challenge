@@ -9,7 +9,7 @@ Take-home case for The Hawkers Club, Junior Data Engineer (Automation). Both par
 | Operations note | [notas/operations-note.md](notas/operations-note.md) |
 | AI working log | [notas/ai-log.md](notas/ai-log.md) |
 
-The questions we asked, and the reason for each decision, are in [notas/decisiones.md](notas/decisiones.md).
+The questions I asked, and the reason for each decision, are in [notas/decisiones.md](notas/decisiones.md).
 
 ## Run it
 
@@ -25,7 +25,7 @@ All 41 tests pass.
 
 ## See the tests fail on the original code
 
-Commit `eb5af1c` holds the repository exactly as we received it. From the root of the repository:
+Commit `eb5af1c` holds the repository exactly as I received it. From the root of the repository:
 
 ```
 git checkout eb5af1c -- dispute-queue/dispute_queue/service.py
